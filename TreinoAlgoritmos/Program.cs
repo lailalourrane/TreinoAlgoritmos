@@ -1,18 +1,15 @@
 ﻿using System;
 
-Console.WriteLine("Insira sua primeira nota: ");
-double nota1 = double.Parse(Console.ReadLine());
-Console.WriteLine("Insira o segunda nota: ");
-double nota2 = double.Parse(Console.ReadLine());
+string senhaCorreta = "admin123";
 
-double media = (nota1 + nota2) / 2;
-Console.WriteLine($"MEDIA = " + media);
+Console.Write("Digite a senha: ");
+string tentativa = Console.ReadLine();
 
-if (media >= 7)
+while (tentativa != senhaCorreta)
 {
-    Console.WriteLine($"Aprovado com média: {media:N1}");
+    Console.Write("Senha incorreta, tente novamente: ");
+    tentativa = Console.ReadLine();
 }
-else
-{
-    Console.WriteLine($"Reprovado com media: {media:N1}");
-}
+
+Console.WriteLine("===============");
+Console.WriteLine("Acesso Liberado!");
