@@ -2,40 +2,40 @@
 using System.Collections.Generic;
 using System.Linq; //Necessário para usar o linq!
 
-
-//Base de dados
-List<Pokemon> minhaEquipe = new List<Pokemon>
+List<PokemonCapturado> inventario = new List<PokemonCapturado>
 {
-    new Pokemon { Nome = "Cinderece", Tipo = "Fogo", Nivel = 45 },
-    new Pokemon { Nome = "Inteleon", Tipo = "Água", Nivel = 42 },
-    new Pokemon { Nome = "Corviknight", Tipo = "Voador", Nivel = 40 },
-    new Pokemon { Nome = "Arcanine", Tipo = "Fogo", Nivel = 38 },
+    new PokemonCapturado { Nome = "Pikachu", Tipo = "Eletrico", Nivel = 15, Brilhante = false },
+    new PokemonCapturado { Nome = "Charizard", Tipo = "Fogo", Nivel = 55, Brilhante = true },
+    new PokemonCapturado { Nome = "Vulpix", Tipo = "Fogo", Nivel = 20, Brilhante = false },
+    new PokemonCapturado { Nome = "Gyarados", Tipo = "Água", Nivel = 40, Brilhante = true },
 };
 
-//Usando o linq
-var pokemonDeFogo = minhaEquipe.Where(p => p.Tipo == "Fogo").ToList();
+Console.WriteLine("=== Processando inventario ===");
 
-Console.WriteLine("Equipe de Fogo");
-foreach (var p in pokemonDeFogo)
+var eletrico = inventario.FirstOrDefault(p => p.Tipo == "Eletrico");
+if (eletrico != null)
 {
-    Console.WriteLine($"- {p.Nome} (Lvl {p.Nivel})");
+    Console.WriteLine($"\n1. Encontramos um elétrico: {eletrico.Nome}");
 }
 
-//Pega o primeiro que achar ou retorna nulo
-var voador = minhaEquipe.FirstOrDefault(p => p.Tipo == "Voador");
-
-Console.WriteLine("\nBuscando voador: ");
-if (voador != null)
+var pokemonsBrilhantes = inventario.Where(p => p.Brilhante == true).ToList();
+Console.WriteLine("\n2. Meus pokemons brilhantes");
+foreach (var p in pokemonsBrilhantes)
 {
-    Console.WriteLine($"Encontramos o {voador.Nome}!");
+    Console.WriteLine($"- {p.Nome}");
 }
 
-//Transforma a lista de objetos em uma lista só de strings
-var apenasNomes = minhaEquipe.Select (p => p.Nome).ToList();
+var nomesFortes = inventario.Where(p => p.Nivel > 30).Select(p => p.Nome).ToList();
+Console.WriteLine("\n3. Nomes dos pokemons fortes (Lvl > 30): ");
+foreach (var nome in nomesFortes)
+{
+    Console.WriteLine($" - {nome}");
+}
 
-class Pokemon
+class PokemonCapturado
 {
     public string Nome { get; set; }
     public string Tipo { get; set; }
     public int Nivel { get; set; }
+    public bool Brilhante { get; set; }
 }
