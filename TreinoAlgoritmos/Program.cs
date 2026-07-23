@@ -1,15 +1,13 @@
 ﻿using System;
 
-string senhaCorreta = "admin123";
+string[] tecnologias = {"C#", "Typescript", "React", "Next.js"};
+Console.WriteLine("====Minha Stack Tecnólogica ====");
 
-Console.Write("Digite a senha: ");
-string tentativa = Console.ReadLine();
+Console.WriteLine($"Foco principal atual: {tecnologias[0]}");
+Console.WriteLine($"Base de front-end: {tecnologias[1]} e {tecnologias[2]}");
+Console.WriteLine("\nListando todas as tecnologias: ");
 
-while (tentativa != senhaCorreta)
+foreach (string tech in tecnologias)
 {
-    Console.Write("Senha incorreta, tente novamente: ");
-    tentativa = Console.ReadLine();
+    Console.WriteLine($"- {tech}");
 }
-
-Console.WriteLine("===============");
-Console.WriteLine("Acesso Liberado!");
